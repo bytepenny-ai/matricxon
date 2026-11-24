@@ -8,6 +8,9 @@ info() { printf '%sINFO:%s %s\n' "$G" "$N" "$*"; }
 err() { printf '%sERROR:%s %s\n' "$R" "$N" "$*"; }
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck source=own_process.sh
+source "$PROJECT_DIR/scripts/own_process.sh"
 cd "$PROJECT_DIR"
 
 HOST="${MATRICXON_HOST:-127.0.0.1}"
@@ -16,7 +19,7 @@ PID_FILE="run/matricxon.pid"
 
 STARTING_FILE="run/matricxon.starting"
 
-if [[ ! -f "$PID_FILE" ]] || ! kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+if [[ ! -f "$PID_FILE" ]] || ! is_own_matricxon "$(cat "$PID_FILE")"; then
     if [[ -f "$STARTING_FILE" ]] && kill -0 "$(cat "$STARTING_FILE")" 2>/dev/null; then
         info "matricxon: starting (pid $(cat "$STARTING_FILE"))"
         exit 2

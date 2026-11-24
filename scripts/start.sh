@@ -9,6 +9,9 @@ info() { printf '%sINFO:%s %s\n' "$G" "$N" "$*"; }
 err() { printf '%sERROR:%s %s\n' "$R" "$N" "$*"; }
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck source=own_process.sh
+source "$PROJECT_DIR/scripts/own_process.sh"
 cd "$PROJECT_DIR"
 
 # Not as root: the logs, kernels and caches it writes would then belong to root, and its own user could no longer
@@ -50,12 +53,12 @@ rotate_log() {
     mv -f "$LOG_FILE" "$LOG_FILE.1"
 }
 
-if [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+if [[ -f "$PID_FILE" ]] && is_own_matricxon "$(cat "$PID_FILE")"; then
     info "matricxon is already running (pid $(cat "$PID_FILE"))"
     exit 1
 fi
 
-if [[ -f "$STARTING_FILE" ]] && kill -0 "$(cat "$STARTING_FILE")" 2>/dev/null; then
+if [[ -f "$STARTING_FILE" ]] && is_own_matricxon "$(cat "$STARTING_FILE")"; then
     SERVER_PID="$(cat "$STARTING_FILE")"
     info "matricxon is still starting (pid $SERVER_PID), waiting for it"
 else

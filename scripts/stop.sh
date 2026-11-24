@@ -8,6 +8,9 @@ info() { printf '%sINFO:%s %s\n' "$G" "$N" "$*"; }
 err() { printf '%sERROR:%s %s\n' "$R" "$N" "$*"; }
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck source=own_process.sh
+source "$PROJECT_DIR/scripts/own_process.sh"
 cd "$PROJECT_DIR"
 
 PID_FILE="run/matricxon.pid"
@@ -26,7 +29,7 @@ fi
 
 PID="$(cat "$PID_FILE")"
 
-if ! kill -0 "$PID" 2>/dev/null; then
+if ! is_own_matricxon "$PID"; then
     info "matricxon is not running (stale pid file, removing it)"
     rm -f "$PID_FILE"
     exit 0
