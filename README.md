@@ -35,7 +35,7 @@
 
 <br>
 
-A small, readable LLM inference runtime written from scratch in Python and PyTorch (optionally native C kernels are used for the dequantization stages and various forward-pass steps, for speed). It runs GGUF models locally - chat and text generation, embeddings, reranking and vision-language
+A readable, full and fast LLM inference engine written from scratch in Python and PyTorch (optionally native C kernels are used for the dequantization stages and various forward-pass steps, for speed). It runs GGUF models locally - chat and text generation, embeddings, reranking and vision-language
 models, plus time-series forecasting - and serves them through an HTTP API, so tools like [pAIring](https://github.com/bytepenny-ai/pairing) can use all of its features.
 
 **Cluster mode:** several Matricxon nodes can share models and chat caches and agree on membership through built-in Paxos consensus. The cluster is fully managed from pAIring's advanced cluster management, with live node and cluster status on an interactive map that adapts from a few nodes to hundreds. Cluster mode is in BETA: it is designed for hundreds of nodes, but so far only small clusters have been tested.
