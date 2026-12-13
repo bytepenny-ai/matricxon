@@ -5,6 +5,8 @@ https://bytepenny.com/rss/
 
 ## Unreleased
 
+- `scripts/run.sh hf.co/<owner>/<repo>[:<quant or file>]` runs a Hugging Face GGUF model in the terminal: it starts Matricxon if it isn't running, downloads the model with progress, then opens a chat (`/bye` to leave), or answers one prompt with `-p`. No quant given means `Q4_K_M`. On an install with an admin secret or API keys it uses this checkout's own.
+
 - A chat whose saved prompt caches were deleted (`DELETE /api/cache/persistence/chats/{tag}`: a deleted chat, or a pAIring channel reset) is saved again after its next reply. Before, every later copy was refused until Matricxon restarted, so a reset channel lived in RAM only and the restart re-read it all (1,509 tokens). Copies of what the chat held before the delete are still refused.
 - `think: false` now means no reasoning at all: the tokens that open a reasoning block (`<think>`, Gemma 4's `<|channel>`) are blocked while sampling, on both the native and Numba samplers. Before, it only set the template's `enable_thinking` switch, and a small model could ignore it: a Gemma 4 E2B reply reasoned for 260 tokens (about two minutes) before its first visible word. `think` left out (`null`) keeps the model's default and lets it reason on its own, as before.
 - multilingual-e5-small (cstr's GGUF) embeds again: its Unigram vocabulary is labeled `llama`, so it got the BPE tokenizer, which failed on any newline (`KeyError: 10`) and split words differently from the model. A `llama` vocabulary without byte tokens now uses the Unigram tokenizer (matches the HF tokenizer on all 15 test prompts), and the BPE one falls back to `<unk>` instead of failing.

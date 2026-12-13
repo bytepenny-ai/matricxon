@@ -208,6 +208,16 @@ scripts/install_mac.sh          # add --yes to install libomp without asking
 
 ## Running
 
+Try a model from Hugging Face in the terminal: this starts Matricxon if needed, downloads the GGUF
+file and opens a chat (`/bye` to leave; `-p "..."` answers one prompt and exits). With no quant,
+`Q4_K_M` is used; a file name or another quant label works too.
+
+```bash
+scripts/run.sh hf.co/unsloth/Qwen3-0.6B-GGUF:Q4_K_M
+```
+
+To run the server yourself:
+
 ```bash
 .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8420
 ```
